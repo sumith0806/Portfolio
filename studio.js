@@ -80,7 +80,7 @@ const V=T.Vector3;
   }
 
   function rounded(w,h,d,r){
-    const geo=new T.BoxGeometry(w,h,d,18,18,6);
+    const geo=new T.BoxGeometry(w,h,d,10,10,4);
     const pt=new V(),q=new V(),hi=new V(w/2-r,h/2-r,d/2-r),lo=hi.clone().negate();
     for(let i=0;i<geo.attributes.position.count;i++){
       pt.fromBufferAttribute(geo.attributes.position,i);
@@ -261,21 +261,23 @@ function lungs(scene,root,uniforms){
   for(let j=0;j<1700;j++){mist.push(rand()*14-7,rand()*11-5.5,rand()*5-2.5);light.push(.13,.52,.72)}
   points(scene,mist,light,.019,.51);
   const cloud=root.children[0];
-  const colors=cloud.geometry.attributes.color;
-  const base=colors.array.slice();
-  let before=-1;
+  const scanU={value:0};
+  cloud.material.customProgramCacheKey=()=>'lungs-scan-v1';
+  cloud.material.onBeforeCompile=shader=>{
+    shader.uniforms.scanY=scanU;
+    shader.vertexShader='uniform float scanY;\nvarying float vScan;\n'+shader.vertexShader.replace(
+      '#include <color_vertex>',
+      '#include <color_vertex>\nfloat dy=position.y-scanY;\nvScan=(dy>0.?.42:1.)+2.8*exp(-130.*dy*dy);'
+    );
+    shader.fragmentShader='varying float vScan;\n'+shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      '#include <color_fragment>\ndiffuseColor.rgb*=vScan;'
+    );
+  };
   return (t,aspect)=>{
     const level=uniforms.value;
     scanner.position.y=(level-50)*.044;
-    if(level!==before){
-      before=level;
-      for(let j=0;j<colors.count;j++){
-        const y=cloud.geometry.attributes.position.getY(j)-scanner.position.y;
-        const f=(y>0?.42:1)+2.8*Math.exp(-130*y*y);
-        colors.setXYZ(j,base[3*j]*f,base[3*j+1]*f,base[3*j+2]*f)
-      }
-      colors.needsUpdate=true;
-    }
+    scanU.value=scanner.position.y;
     root.children.slice(0,2).forEach(o=>o.material.opacity=.65*Math.min(1,(uniforms.dpr.value*uniforms.height/470)**1.7));
     root.rotation.x+=.22;root.rotation.z=-.06;root.scale.setScalar(1.48+.04*sin(t*1.6));
     dial.rotation.z=t*.07;
@@ -370,6 +372,10 @@ function setup(canvas,build,i){
     frame=0;
     const dt=Math.min(.06,(now-previous)/1000);previous=now;
     const moving=i?control.playing:!stopped;
+    if(canvas.style.opacity==='0'){
+      if(moving)schedule();
+      return;
+    }
     if(moving)t+=dt;
     if(i)uniforms.value=control.advance(dt);
     uniforms.time.value=t;
@@ -467,9 +473,9 @@ function installJourney(){
   // The second transition uses the lung vertices as the source of the stream.
   const cloud=views[1].root.children[0].geometry.attributes.position;
   const flow=new T.Group();transit.add(flow);
-  const count=24000,coords=new Float32Array(count*3),tones=new Float32Array(count*3);
+  const count=8000,coords=new Float32Array(count*3),tones=new Float32Array(count*3);
   const seeds=Float32Array.from({length:count*3},rand);
-  points(flow,coords,tones,.041,.85);
+  points(flow,coords,tones,.052,.85);
   const stream=flow.children[0],attr=stream.geometry.attributes;
   stream.frustumCulled=false;
   const bars=views[2].root.children[0].children;
@@ -524,6 +530,7 @@ function installJourney(){
       node.style.opacity='';node.style.translate='';node.style.rotate='';
     }
     flight.hidden=true;active=-1;
+    refresh.forEach(fn=>fn());
   }
   function projection(x,y,h,z=13,roll=0){
     cam.position.set(0,0,z);cam.rotation.set(0,0,roll);
@@ -594,7 +601,7 @@ function installJourney(){
     flow.scale.setScalar(Math.min(1,W/H*.78));flow.position.x=(1-2*a)*1.3*flow.scale.x;
     flow.rotation.y=-.6*sin(a*PI);
     stream.material.opacity=.77*ease(.15,.37,p)*(1-ease(.68,.86,p));
-    stream.material.size=.034*Math.min(1,W/H);
+    stream.material.size=.045*Math.min(1,W/H);
   }
   function draw(){
     frame=0;
@@ -672,17 +679,17 @@ function installJourney(){
     renderer.clearDepth();
     projection(W/2,H/2,H);
     renderer.render(transit,cam);
-    request();
   }
   window.addEventListener('scroll',request,{passive:true});
   window.addEventListener('resize',measure);
+  window.addEventListener('portfolio-theme',request);
   motion.addEventListener('change',request);
   document.addEventListener('visibilitychange',request);
   new ResizeObserver(measure).observe(document.querySelector('main'));
   measure();
-  // Leave the wheel and touch scroll native. Only settle when they end inside a handoff.
-  let ride=0,settle=0,touching=false;
-  function cancel(){cancelAnimationFrame(ride);ride=0;clearTimeout(settle)}
+  // Leave wheel and touch scrolling native without auto-snapping back.
+  let ride=0;
+  function cancel(){cancelAnimationFrame(ride);ride=0}
   function travel(dest,ms,done){
     cancel();
     const from=scrollY,delta=dest-from;
@@ -696,27 +703,9 @@ function installJourney(){
     }
     ride=requestAnimationFrame(step);
   }
-  function snap(){
-    if(active<0||ride||touching||motion.matches)return;
-    const a=track[active],b=track[active+1],range=Math.min((b-a)*.88,H*.87);
-    const from=b-range-24;
-    if(scrollY<from||scrollY>b-24)return;
-    const fraction=(scrollY-from)/range;
-    const dest=fraction<(direction>0?.10:.90)?a:b;
-    travel(dest,220+550*Math.abs(dest-scrollY)/range);
-  }
-  let lastY=scrollY,direction=1;
-  function defer(){
-    if(lastY!==scrollY)direction=Math.sign(scrollY-lastY);
-    lastY=scrollY;
-    clearTimeout(settle);
-    if(!ride&&!touching)settle=setTimeout(snap,360);
-  }
-  window.addEventListener('scroll',defer,{passive:true});
-  window.addEventListener('wheel',()=>{cancel();defer()},{passive:true});
+  window.addEventListener('wheel',cancel,{passive:true});
   window.addEventListener('popstate',cancel);
-  window.addEventListener('pointerdown',()=>{cancel();touching=true},{passive:true});
-  for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{touching=false;defer()});
+  window.addEventListener('pointerdown',cancel,{passive:true});
   window.addEventListener('keydown',cancel);
   document.addEventListener('click',e=>{
     const link=e.target.closest('a[href^="#"]');
