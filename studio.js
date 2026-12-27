@@ -446,7 +446,9 @@ function fallback(canvas){
 document.querySelectorAll('canvas').forEach((canvas,i)=>{
   try{if(!T||!canvas.getContext('webgl2',{alpha:true,antialias:!isMobile&&i!==1}))return fallback(canvas);setup(canvas,[sculpture,lungs,prices][i],i)}catch(error){fallback(canvas)}
 });
-if(!isMobile&&views.filter(Boolean).length===3){try{installJourney()}catch(error){console.warn('Static navigation enabled',error)}}
+if(views.filter(Boolean).length===3){
+  try{installJourney()}catch(error){document.documentElement.classList.add('no-journey');console.warn('Static navigation enabled',error)}
+}else document.documentElement.classList.add('no-journey');
 // Project the real scenes into a common full-window camera while travelling.
 // At either end its off-axis projection lines up with the embedded canvas.
 function installJourney(){
@@ -458,7 +460,7 @@ function installJourney(){
   flight.innerHTML='<div class="mist"></div><canvas></canvas><small class="route"><b></b><i></i><b></b></small>';
   document.body.append(flight);
   const mist=flight.firstChild,trail=flight.lastChild;
-  const renderer=new T.WebGLRenderer({canvas:flight.querySelector('canvas'),antialias:true,alpha:true});
+  const renderer=new T.WebGLRenderer({canvas:flight.querySelector('canvas'),antialias:!isMobile,alpha:true});
   renderer.autoClear=false;
   let lost=false;
   renderer.domElement.addEventListener('webglcontextlost',()=>{lost=true;restore()});
@@ -472,28 +474,29 @@ function installJourney(){
   const oldRot=new T.Euler();
   const saved=blades.map(()=>({p:new V(),q:new T.Quaternion(),s:new V()}));
   const bridge=new T.Group();transit.add(bridge);
-  const hoops=Array.from({length:16},(_,i)=>{
+  const hoops=Array.from({length:isMobile?10:16},(_,i)=>{
     const hoop=new T.Group();bridge.add(hoop);
     const mat=new T.MeshBasicMaterial({color:i%2?0xff7c37:0x77e9ff,transparent:true,opacity:.66});
     for(let j=0;j<3;j++){
-      const arc=new T.Mesh(new T.TorusGeometry(3.5,i%3===0?.028:.008,5,84,1.94),mat);
+      const arc=new T.Mesh(new T.TorusGeometry(3.5,i%3===0?.028:.008,5,isMobile?56:84,1.94),mat);
       arc.rotation.z=j*PI*2/3;hoop.add(arc);
     }
     return hoop;
   });
   const dust=new T.Group();bridge.add(dust);
   const d=[],tint=[];
-  for(let i=0;i<8200;i++){
+  const tunnelDust=isMobile?2400:8200;
+  for(let i=0;i<tunnelDust;i++){
     const a=rand()*6.28,r=2.4+rand()*3.2;
     d.push(cos(a)*r,sin(a)*r,rand()*42-23);tint.push(.4+rand()*.6,.47+rand()*.53,.54+rand()*.46);
   }
-  points(dust,d,tint,.031,.68);
+  points(dust,d,tint,isMobile?.045:.031,.68);
   // The second transition uses the lung vertices as the source of the stream.
   const cloud=views[1].root.children[0].geometry.attributes.position;
   const flow=new T.Group();transit.add(flow);
-  const count=8000,coords=new Float32Array(count*3),tones=new Float32Array(count*3);
+  const count=isMobile?2500:8000,coords=new Float32Array(count*3),tones=new Float32Array(count*3);
   const seeds=Float32Array.from({length:count*3},rand);
-  points(flow,coords,tones,.052,.85);
+  points(flow,coords,tones,isMobile?.072:.052,.85);
   const stream=flow.children[0],attr=stream.geometry.attributes;
   stream.frustumCulled=false;
   const bars=views[2].root.children[0].children;
@@ -534,12 +537,17 @@ function installJourney(){
   let W=0,H=0,bar=0,track=[],frame=0,active=-1;
   const controls=stops.map(s=>s.querySelectorAll('.intro,.shelf,.motion,.copy,figcaption,.restore,.instrument small,.readout>*,.console'));
   function measure(){
-    W=innerWidth;H=innerHeight;bar=header.offsetHeight;
-    renderer.setPixelRatio(Math.min(1.75,devicePixelRatio,Math.sqrt(2200000/(W*H))));
+    bar=header.offsetHeight;
+    if(W!==innerWidth || H!==innerHeight){
+    W=innerWidth;H=innerHeight;
+    const maxDpr=isMobile?1:1.75,budget=isMobile?420000:2200000;
+    renderer.setPixelRatio(Math.min(maxDpr,devicePixelRatio,Math.sqrt(budget/(W*H))));
     renderer.setSize(W,H,false);
+    }
     track=stops.map((s,i)=>i?s.getBoundingClientRect().top+scrollY-bar:0);
     request();
   }
+  setTimeout(()=>{try{renderer.compile(transit,cam)}catch{}},400);
   function request(){if(!frame)frame=requestAnimationFrame(draw)}
   function restore(){
     if(active<0)return;
@@ -619,15 +627,24 @@ function installJourney(){
     flow.scale.setScalar(Math.min(1,W/H*.78));flow.position.x=(1-2*a)*1.3*flow.scale.x;
     flow.rotation.y=-.6*sin(a*PI);
     stream.material.opacity=.77*ease(.15,.37,p)*(1-ease(.68,.86,p));
-    stream.material.size=.045*Math.min(1,W/H);
+    stream.material.size=(isMobile?.068:.045)*Math.min(1,W/H);
   }
-  function draw(){
+  // Ease the transition camera between touch samples while leaving page scroll native.
+  let cameraY=scrollY,lastFrame=0;
+  function draw(now){
     frame=0;
-    const y=scrollY;
+    const delta=scrollY-cameraY;
+    const elapsed=Math.min(48,Math.max(1,now-lastFrame));
+    lastFrame=now;
+    if(isMobile && !motion.matches && !ride && Math.abs(delta)>1 && Math.abs(delta)<H*.65){
+      cameraY+=delta*(1-Math.exp(-elapsed/42));
+      request();
+    }else cameraY=scrollY;
+    const y=cameraY;
     const index=track.findIndex((v,i)=>i<3&&y>=v&&y<track[i+1]);
     if(lost||motion.matches||index<0||document.hidden||views.some(v=>v.canvas.hidden)){restore();return}
     const end=track[index+1],distance=end-track[index];
-    const range=Math.min(distance*.88,H*.87);
+    const range=Math.min(distance*.88,H*(isMobile && index>0 ? .68 : .87));
     const p=Math.min(1,Math.max(0,(y-(end-range-24))/range));
     if(p<=0||p>=1){restore();return}
     if(active!==index){
@@ -732,7 +749,7 @@ function installJourney(){
     if(!target)return;
     e.preventDefault();
     const dest=Math.max(0,Math.min(document.body.scrollHeight-H,target.getBoundingClientRect().top+scrollY-bar));
-    const duration=Math.min(3200,450+Math.abs(dest-scrollY)/H*1030);
+    const duration=Math.min(isMobile ? 2200 : 3000,420+Math.abs(dest-scrollY)/H*800);
     history.pushState(null,'',link.hash);
     travel(dest,duration,()=>{
       target.setAttribute('tabindex','-1');target.focus({preventScroll:true});

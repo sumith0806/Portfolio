@@ -12,6 +12,14 @@
   const status = document.querySelector('#delivery');
   const retry = document.querySelector('#retry');
   const fields = Array.from(form.querySelectorAll('input,textarea'));
+  const topic = form.querySelector('#topic');
+  document.querySelectorAll('[data-project]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || button.disabled) return;
+      topic.value = link.dataset.project;
+      topic.dispatchEvent(new Event('input', {bubbles:true}));
+    });
+  });
   const hint = direct ? 'Messages go directly to Sumith.' : 'Review your draft and press Send in your email app.';
   status.textContent = hint;
   button.disabled = false;
@@ -32,7 +40,8 @@
       }
     }
     const params = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
-    const subject = 'Portfolio enquiry from ' + params.name;
+    const subject = (topic.value || 'Portfolio enquiry') + ' from ' + params.name;
+    if (topic.value) params.message = 'Project: ' + topic.value + '\n\n' + params.message;
     const body = params.message + '\n\n' + params.name + '\n' + params.email;
     retry.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     if (!direct) {
@@ -40,7 +49,7 @@
       location.href = retry.href;
       return;
     }
-    button.disabled = true;
+    topic.disabled = button.disabled = true;
     fields.forEach(field => field.readOnly = true);
     retry.hidden = true;
     action.textContent = 'Sending…';
@@ -54,7 +63,7 @@
         signal: controller.signal,
         body: JSON.stringify({service_id:serviceId, template_id:templateId, user_id:publicKey, template_params:{
           ...params,
-          title: 'Portfolio enquiry from ' + params.name,
+          title: subject,
           time: new Date().toUTCString()
         }})
       });
@@ -67,7 +76,7 @@
     } finally {
       clearTimeout(timer);
       action.textContent = 'Send message';
-      button.disabled = false;
+      topic.disabled = button.disabled = false;
       fields.forEach(field => field.readOnly = false);
     }
   });

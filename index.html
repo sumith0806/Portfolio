@@ -8,9 +8,9 @@
 <link rel="icon" href="assets/mark.svg">
 <meta name="theme-color" content="#100f10">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="studio.css?v=details2">
-<script defer src="assets/three.min.js"></script><script defer src="studio.js?v=mobile"></script>
-<script defer src="contact.js?v=direct2"></script>
+<link rel="stylesheet" href="studio.css?v=projects">
+<script defer src="assets/three.min.js"></script><script defer src="studio.js?v=projects"></script>
+<script defer src="contact.js?v=projects"></script>
 </head>
 <body id="top">
 <svg hidden xmlns="http://www.w3.org/2000/svg">
@@ -42,7 +42,7 @@
 <div class="intro">
 <small class="role">Data analysis &amp; reporting</small>
 <h1 id="name">Sumith<br>Chowdary<span>.</span></h1>
-<p>I’m a computer science graduate in Hyderabad. I use Python, SQL and Excel to turn data into forecasts and reports.</p>
+<p>I’m a computer science graduate in Hyderabad. I used Python to classify lung images and forecast stock prices in two academic projects.</p>
 <div class="actions"><a class="primary" href="#work">View projects <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="resume" href="assets/Sumith_Chowdary.pdf" download>Résumé <svg aria-hidden="true"><use href="#down"/></svg></a></div>
 </div>
 <div class="motion"><small>Drag to rotate</small><div class="forms" role="group" aria-label="Sculpture shape">
@@ -58,10 +58,11 @@
 </div>
 </section>
 <section id="work" aria-labelledby="projects-title">
-<h2 class="sr" id="projects-title">Projects</h2>
+
 <article id="lung-detection" class="study">
  <div class="wrap spread">
   <div class="copy">
+   <h2 id="projects-title">Academic projects</h2>
    <small class="folio">Project 01 / 02 <i></i> Image classification</small>
    <h3>Image-Based <br>Lung Cancer <br>Detection<span>.</span></h3>
    <p>An academic image-classification project using classical image processing and supervised machine learning. I prepared lung imagery with OpenCV, extracted numeric features, and trained SVM and Random Forest classifiers.</p>
@@ -73,20 +74,21 @@
    <ol class="pipeline" aria-label="Lung cancer detection workflow">
     <li><b>01</b><span><strong>Preprocess</strong> — Image handling and cleaning using OpenCV.</span></li>
     <li><b>02</b><span><strong>Extract</strong> — Derive structured features from processed images.</span></li>
-    <li><b>03</b><span><strong>Classify</strong> — Train and evaluate SVM and Random Forest models.</span></li>
+    <li><b>03</b><span><strong>Classify</strong> — Train SVM and Random Forest models.</span></li>
    </ol>
    <ul><li>Python</li><li>OpenCV</li><li>scikit-learn</li></ul>
    <details class="deep-dive">
     <summary>Project details</summary>
     <div class="dive-body">
      <dl class="breakdown">
-      <div><dt>Objective</dt><dd>Explore how image-processing pipelines and classical machine-learning classifiers can separate image classes without relying on heavy deep-learning setups.</dd></div>
+      <div><dt>Objective</dt><dd>Explore whether features extracted from lung images can help a classifier distinguish image categories.</dd></div>
       <div><dt>Approach</dt><dd>Processed raw image inputs in OpenCV to prepare consistent representations, extracted features, and fit both a Support Vector Machine (SVM) and a Random Forest classifier in scikit-learn.</dd></div>
       <div><dt>Visual note</dt><dd>The interactive 3D lung scan alongside this study is an illustrative visualization demonstrating layer-by-layer inspection.</dd></div>
      </dl>
     </div>
    </details>
    <div class="study-actions">
+    <a class="ask" href="#contact" data-project="Image-Based Lung Cancer Detection">Ask about this project <svg aria-hidden="true"><use href="#ne"/></svg></a>
     <a href="#stock-prediction" class="following">Next project <svg aria-hidden="true"><use href="#arrow"/></svg></a>
    </div>
   </div>
@@ -121,15 +123,16 @@
     <summary>Project details</summary>
     <div class="dive-body">
      <dl class="breakdown">
-      <div><dt>Objective</dt><dd>Turn historical stock price series into clean, feature-ready inputs to analyze trends and forecast future values across multiple model families.</dd></div>
+      <div><dt>Objective</dt><dd>Explore how price trends in historical data can inform a forecast of future prices.</dd></div>
       <div><dt>Approach</dt><dd>Handled data preprocessing and feature engineering with Pandas and NumPy, visualized patterns with Matplotlib, and trained Linear Regression, Random Forest and LSTM models to compare forecasting approaches.</dd></div>
       <div><dt>Visual note</dt><dd>The 3D candlestick chart uses illustrative price data to show timeline progression and trend direction.</dd></div>
      </dl>
     </div>
    </details>
    <div class="study-actions">
+    <a class="ask" href="#contact" data-project="Stock Price Prediction">Ask about this project <svg aria-hidden="true"><use href="#ne"/></svg></a>
     <a class="following" href="#skills">Explore skills <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    <a class="extra-link" href="#hotel-management">Also built: Hotel Management System <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="extra-link" href="#hotel-management">Hotel Management System <svg aria-hidden="true"><use href="#arrow"/></svg></a>
    </div>
   </div>
   <figure>
@@ -172,7 +175,7 @@
 <p>I’m learning Power BI and advanced Excel reporting techniques.</p>
 <a class="resume" href="assets/Sumith_Chowdary.pdf" download>Download résumé <svg aria-hidden="true"><use href="#down"/></svg></a></div>
 <div class="timeline"><article id="hotel-management"><small>Jun – Sep 2025 · Certification &amp; project</small><h3>Java Full Stack</h3><p>EduBridge</p>
-<div class="project-note"><strong>Hotel Management System</strong><p>Developed a Java and MySQL application for room bookings, customer records and billing, with web pages for booking, check-in and check-out.</p><ul class="tags"><li>Java</li><li>MySQL</li><li>Web UI</li></ul></div>
+<div class="project-note"><strong>Hotel Management System</strong><p>Developed a Java and MySQL application for room bookings, customer records and billing, with web pages for booking, check-in and check-out.</p><ul class="tags"><li>Java</li><li>MySQL</li><li>Web UI</li></ul><a class="ask" href="#contact" data-project="Hotel Management System">Ask about this project ↗</a></div>
 </article>
 <article><small>2020 – 2024 · CGPA 7.67</small><h3>B.Tech in Computer Science</h3><p>Bharath Institute of Higher Education and Research</p></article>
 <article><small>2018 – 2020 · 65.4%</small><h3>Class XII</h3><p>SR Junior College</p></article></div></div></section>
@@ -192,6 +195,13 @@
 <input id="sender" name="name" autocomplete="name" placeholder="Your name" maxlength="90" required>
 <label for="reply">Email</label>
 <input id="reply" name="email" autocomplete="email" type="email" placeholder="you@example.com" maxlength="254" required>
+<label for="topic">Topic</label>
+<select id="topic" name="topic">
+<option value="">General enquiry</option>
+<option>Image-Based Lung Cancer Detection</option>
+<option>Stock Price Prediction</option>
+<option>Hotel Management System</option>
+</select>
 <label for="body-text">Message</label>
 <textarea id="body-text" name="message" placeholder="What would you like to discuss?" rows="4" maxlength="1500" required></textarea>
 <button type="submit" disabled><span>Open email draft</span><svg aria-hidden="true"><use href="#ne"/></svg></button>

@@ -4,6 +4,7 @@
 *{box-sizing:border-box}
 [hidden],#menu{display:none}
 body,h1,h2,h3,p,dl,dd,ul{margin:0}
+main{overflow-x:clip}
 .wrap{width:min(89%,1560px);margin-inline:auto}
 a,button{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font:inherit;cursor:pointer;transition:color .2s,background .2s}
 a:hover,button:hover{color:var(--accent)}
@@ -377,3 +378,21 @@ html[data-theme=light]{--line:#23150c35;--ivory:#f9f3e8;--ink:#221a17;background
 }
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.38s}
 @media(prefers-reduced-motion:reduce){.orbit{transition:none}}
+
+#projects-title{font-size:clamp(26px,2.4vw,44px);margin:0 0 22px;letter-spacing:-.045em}
+#topic{display:block;width:100%;min-width:0;font:inherit;color:inherit;background:transparent;border:none;border-bottom:1px solid currentColor;border-radius:0;padding:10px 0 13px;text-overflow:ellipsis}
+#topic option{color:CanvasText;background:Canvas}
+#note,.contact-grid>*{min-width:0}
+
+.study-actions .following,.ask{display:inline-flex;min-height:44px;font-size:14px;gap:8px;border-bottom:1px solid var(--line)}
+.ask{color:var(--light,inherit)}
+.ask:hover svg{transform:translate(2px,-2px)}
+@media(max-width:760px){
+ .study-actions{gap:6px 16px}
+ .study-actions a{font-size:13px}
+ .study .copy h3{font-size:clamp(32px,9.6vw,62px)}
+ .study .spread{padding-block:34px}
+}
+@media(prefers-reduced-motion:no-preference){
+ html.no-journey{scroll-behavior:smooth}
+}
