@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sumith Chowdary — Data Analysis &amp; Reporting</title>
+<meta name="description" content="Hyderabad-based computer science graduate Maddipudi Sumith Chowdary. Explore projects in image classification and stock price forecasting, technical skills and business reporting.">
+<link rel="icon" href="assets/mark.svg">
+<meta name="theme-color" content="#100f10">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="studio.css?v=details2">
+<script defer src="assets/three.min.js"></script><script defer src="studio.js?v=modes"></script>
+<script defer src="contact.js?v=direct2"></script>
+</head>
+<body id="top">
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+<symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v14m-6-6 6 6 6-6M4 21h16"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to projects</a><header><div class="wrap">
+<a class="brand" href="#top" aria-label="Sumith home"><img width="34" height="28" src="assets/mark.svg" alt="">Sumith</a>
+<nav id="nav" aria-label="Main"><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
+<div class="appearance">
+<button id="appearance" aria-label="Choose theme" aria-expanded="false" aria-controls="choices">
+ <span class="orbit" aria-hidden="true"><i class="sun"></i><i class="moon"></i></span>
+ <span id="mode-name">System</span>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+<div id="choices" role="group" aria-label="Theme" hidden>
+ <button data-mode-choice="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</button>
+ <button data-mode-choice="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>Dark</button>
+ <button data-mode-choice="system" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>System</button>
+</div></div>
+<a class="talk" href="#contact">Get in touch <svg aria-hidden="true"><use href="#ne"/></svg></a>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero" aria-labelledby="name">
+<div class="field"><canvas aria-label="Interactive kinetic metal sculpture. Drag or use arrow keys to turn it." tabindex="0"></canvas></div>
+<div class="wrap lead">
+<div class="intro">
+<small class="role">Data analysis &amp; reporting</small>
+<h1 id="name">Sumith<br>Chowdary<span>.</span></h1>
+<p>I’m a computer science graduate in Hyderabad. I use Python, SQL and Excel to turn data into forecasts and reports.</p>
+<div class="actions"><a class="primary" href="#work">View projects <svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="resume" href="assets/Sumith_Chowdary.pdf" download>Résumé <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+</div>
+<div class="motion"><small>Drag to rotate</small><div class="forms" role="group" aria-label="Sculpture shape">
+<button data-mode="0" aria-label="Twisted ring" title="Twisted ring" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg></button>
+<button data-mode="1" aria-label="Spiral" title="Spiral" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7 12 3 21 7 12 11Z M3 12l9 4 9-4 M3 17l9 4 9-4"/></svg></button>
+<button data-mode="2" aria-label="Globe" title="Globe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button>
+</div><button id="pause" aria-label="Pause animation">Ⅱ</button></div>
+</div>
+<div class="wrap shelf">
+<a href="#work" class="index"><small>Selected projects</small><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="#lung-detection"><img width="112" height="78" src="assets/lungs.webp" alt=""><div><small>01 &nbsp; / &nbsp; Classification</small>Image-Based Lung Cancer Detection</div><svg aria-hidden="true"><use href="#ne"/></svg></a>
+<a href="#stock-prediction"><img width="112" height="78" src="assets/prices.webp" alt=""><div><small>02 &nbsp; / &nbsp; Forecasting</small>Stock Price Prediction</div><svg aria-hidden="true"><use href="#ne"/></svg></a>
+</div>
+</section>
+<section id="work" aria-labelledby="projects-title">
+<h2 class="sr" id="projects-title">Projects</h2>
+<article id="lung-detection" class="study">
+ <div class="wrap spread">
+  <div class="copy">
+   <small class="folio">Project 01 / 02 <i></i> Image classification</small>
+   <h3>Image-Based <br>Lung Cancer <br>Detection<span>.</span></h3>
+   <p>An academic image-classification project using classical image processing and supervised machine learning. I prepared lung imagery with OpenCV, extracted numeric features, and trained SVM and Random Forest classifiers.</p>
+   <dl class="specs">
+    <div><dt>Type</dt><dd>Academic project</dd></div>
+    <div><dt>Focus</dt><dd>Classification</dd></div>
+    <div><dt>Models</dt><dd>SVM &amp; Random Forest</dd></div>
+   </dl>
+   <ol class="pipeline" aria-label="Lung cancer detection workflow">
+    <li><b>01</b><span><strong>Preprocess</strong> — Image handling and cleaning using OpenCV.</span></li>
+    <li><b>02</b><span><strong>Extract</strong> — Derive structured features from processed images.</span></li>
+    <li><b>03</b><span><strong>Classify</strong> — Train and evaluate SVM and Random Forest models.</span></li>
+   </ol>
+   <ul><li>Python</li><li>OpenCV</li><li>scikit-learn</li></ul>
+   <details class="deep-dive">
+    <summary>Project details</summary>
+    <div class="dive-body">
+     <dl class="breakdown">
+      <div><dt>Objective</dt><dd>Explore how image-processing pipelines and classical machine-learning classifiers can separate image classes without relying on heavy deep-learning setups.</dd></div>
+      <div><dt>Approach</dt><dd>Processed raw image inputs in OpenCV to prepare consistent representations, extracted features, and fit both a Support Vector Machine (SVM) and a Random Forest classifier in scikit-learn.</dd></div>
+      <div><dt>Visual note</dt><dd>The interactive 3D lung scan alongside this study is an illustrative visualization demonstrating layer-by-layer inspection.</dd></div>
+     </dl>
+    </div>
+   </details>
+   <div class="study-actions">
+    <a href="#stock-prediction" class="following">Next project <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+  <figure>
+   <div class="instrument lungs">
+    <canvas tabindex="0" aria-label="Illustration of lungs. Drag or press left and right arrows to rotate."></canvas>
+    <button class="restore" aria-label="Reset lung view" title="Reset view">↺</button>
+    <small>3D illustration</small>
+   </div>
+   <figcaption><button class="play" aria-label="Pause scan">Ⅱ</button><label for="scan">Scan height</label><input type="range" id="scan" aria-label="Scan height" min="0" max="100" value="50"><output for="scan">50%</output></figcaption>
+  </figure>
+ </div>
+</article>
+<article id="stock-prediction" class="study">
+ <div class="wrap spread">
+  <div class="copy">
+   <small class="folio">Project 02 / 02 <i></i> Forecasting</small>
+   <h3>Stock Price <br>Prediction<span>.</span></h3>
+   <p>A time-series forecasting project built on historical stock data. I cleaned raw records, engineered forecasting features, plotted price trends, and modeled movement with Linear Regression, Random Forest and LSTM.</p>
+   <dl class="specs">
+    <div><dt>Type</dt><dd>Academic project</dd></div>
+    <div><dt>Focus</dt><dd>Time-series forecasting</dd></div>
+    <div><dt>Models</dt><dd>Linear, RF &amp; LSTM</dd></div>
+   </dl>
+   <ol class="pipeline" aria-label="Stock price prediction workflow">
+    <li><b>01</b><span><strong>Prepare</strong> — Clean and structure historical prices with Pandas and NumPy.</span></li>
+    <li><b>02</b><span><strong>Engineer</strong> — Create forecasting features and plot trends in Matplotlib.</span></li>
+    <li><b>03</b><span><strong>Forecast</strong> — Apply Linear Regression, Random Forest and LSTM models.</span></li>
+   </ol>
+   <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li></ul>
+   <details class="deep-dive">
+    <summary>Project details</summary>
+    <div class="dive-body">
+     <dl class="breakdown">
+      <div><dt>Objective</dt><dd>Turn historical stock price series into clean, feature-ready inputs to analyze trends and forecast future values across multiple model families.</dd></div>
+      <div><dt>Approach</dt><dd>Handled data preprocessing and feature engineering with Pandas and NumPy, visualized patterns with Matplotlib, and trained Linear Regression, Random Forest and LSTM models to compare forecasting approaches.</dd></div>
+      <div><dt>Visual note</dt><dd>The 3D candlestick chart uses illustrative price data to show timeline progression and trend direction.</dd></div>
+     </dl>
+    </div>
+   </details>
+   <div class="study-actions">
+    <a class="following" href="#skills">Explore skills <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="extra-link" href="#hotel-management">Also built: Hotel Management System <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+  <figure>
+   <div class="instrument prices">
+    <canvas tabindex="0" aria-label="3D chart of fictional prices. Drag or press left and right arrows to rotate."></canvas>
+    <button class="restore" aria-label="Reset chart view" title="Reset view">↺</button>
+    <small>Illustrative data</small>
+   </div>
+   <figcaption><button class="play" aria-label="Pause timeline">Ⅱ</button><label for="history">Timeline</label><input type="range" id="history" aria-label="Chart timeline" min="1" max="21" value="21"><output for="history">21/21</output></figcaption>
+  </figure>
+ </div>
+</article>
+</section>
+<section id="skills">
+ <div class="wrap desk">
+  <div class="readout">
+   <small class="role">Skills</small>
+   <h2 id="domain">Data &amp; <br>development<span>.</span></h2>
+   <p class="prompt">Press a key to explore my skills.</p>
+   <div id="selection" aria-live="polite" aria-atomic="true">
+    <h3>Python</h3>
+    <p>I used Python for image classification and time-series forecasting.</p>
+   </div>
+  </div>
+  <div class="console">
+   <div class="deck">
+    <div class="strip"><img src="assets/mark.svg" alt="" width="30" height="25"><b>SC–06</b><i></i><output id="signal">IT / 01</output><div class="meter" aria-hidden="true"></div></div>
+    <div class="switch" role="group" aria-label="Skill category">
+     <button data-set="0" aria-pressed="true">IT</button><button data-set="1" aria-pressed="false">Non-IT</button>
+    </div>
+    <div class="keys" role="group" aria-label="Select a skill"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="wrap" id="about">
+<small class="role">About me</small>
+<div class="about"><div><h2>Hi, I’m Sumith<span>.</span></h2>
+<p>My full name is Maddipudi Sumith Chowdary. I’m based in Hyderabad, India, and looking for my first role in data analysis, business reporting or market research.</p>
+<p>I’m learning Power BI and advanced Excel reporting techniques.</p>
+<a class="resume" href="assets/Sumith_Chowdary.pdf" download>Download résumé <svg aria-hidden="true"><use href="#down"/></svg></a></div>
+<div class="timeline"><article id="hotel-management"><small>Jun – Sep 2025 · Certification &amp; project</small><h3>Java Full Stack</h3><p>EduBridge</p>
+<div class="project-note"><strong>Hotel Management System</strong><p>Developed a Java and MySQL application for room bookings, customer records and billing, with web pages for booking, check-in and check-out.</p><ul class="tags"><li>Java</li><li>MySQL</li><li>Web UI</li></ul></div>
+</article>
+<article><small>2020 – 2024 · CGPA 7.67</small><h3>B.Tech in Computer Science</h3><p>Bharath Institute of Higher Education and Research</p></article>
+<article><small>2018 – 2020 · 65.4%</small><h3>Class XII</h3><p>SR Junior College</p></article></div></div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<div class="contact-grid">
+<div class="reach">
+<small class="role">Open to entry-level IT &amp; non-IT roles</small>
+<h2>Let’s talk<span>.</span></h2>
+<a href="mailto:sumith.maddipudi143@gmail.com">sumith.maddipudi143@gmail.com <svg aria-hidden="true"><use href="#ne"/></svg></a>
+<a href="tel:+916304614729">+91 63046 14729</a>
+<div class="post" aria-hidden="true"><div class="envelope"><i class="flap"></i><i class="letter"><img src="assets/mark.svg" width="32" height="26" alt=""></i><i class="front"></i></div></div>
+</div>
+<form id="note" method="post" aria-labelledby="write">
+<h3 id="write">Send a message</h3>
+<label for="sender">Name</label>
+<input id="sender" name="name" autocomplete="name" placeholder="Your name" maxlength="90" required>
+<label for="reply">Email</label>
+<input id="reply" name="email" autocomplete="email" type="email" placeholder="you@example.com" maxlength="254" required>
+<label for="body-text">Message</label>
+<textarea id="body-text" name="message" placeholder="What would you like to discuss?" rows="4" maxlength="1500" required></textarea>
+<button type="submit" disabled><span>Open email draft</span><svg aria-hidden="true"><use href="#ne"/></svg></button>
+<p id="delivery" role="status" aria-live="polite">Use the email link to reach Sumith directly.</p>
+<a id="retry" hidden>Open draft in email app ↗</a>
+</form>
+</div>
+<div class="end"><small>© Sumith Chowdary</small><a href="#top">Back to top ↑</a></div>
+</div></footer>
+</body></html>
