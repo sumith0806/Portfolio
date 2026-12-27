@@ -35,6 +35,7 @@ motion.addEventListener('change',e=>toggle(e.matches));
 let seed=128;
 function rand(){return (seed=seed*16807%2147483647)/2147483647}
 const {sin,cos,PI}=Math;
+const isMobile=innerWidth<=850||matchMedia('(pointer: coarse)').matches;
 function points(parent,data,colors,size,opacity=1){
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(data,3));
@@ -80,7 +81,7 @@ const V=T.Vector3;
   }
 
   function rounded(w,h,d,r){
-    const geo=new T.BoxGeometry(w,h,d,10,10,4);
+    const geo=isMobile?new T.BoxGeometry(w,h,d,6,6,3):new T.BoxGeometry(w,h,d,10,10,4);
     const pt=new V(),q=new V(),hi=new V(w/2-r,h/2-r,d/2-r),lo=hi.clone().negate();
     for(let i=0;i<geo.attributes.position.count;i++){
       pt.fromBufferAttribute(geo.attributes.position,i);
@@ -138,10 +139,10 @@ function sculpture(scene,root,u,camera){
     const fin=new T.Mesh(plate,i%11<6?copper:i%11===6?carbon:chrome);
     assembly.add(fin);return fin;
   });
-  const core=new T.Mesh(new T.SphereGeometry(.73,56,36),chrome);assembly.add(core);
+  const core=new T.Mesh(new T.SphereGeometry(.73,isMobile?28:56,isMobile?18:36),chrome);assembly.add(core);
   root.userData.mechanism={sky,assembly,core,blades};
-  const satellite=new T.SphereGeometry(1,18,14);
-  const sparks=Array.from({length:55},(_,i)=>{
+  const satellite=new T.SphereGeometry(1,isMobile?10:18,isMobile?8:14);
+  const sparks=Array.from({length:isMobile?24:55},(_,i)=>{
     const m=new T.Mesh(satellite,i%5===0?lamp:i%2?chrome:copper);
     m.scale.setScalar(.025+rand()**4*.15);root.add(m);
     return {m,a:rand()*PI*2,r:4.2+rand()*2.4,z:rand()*5-2.5};
@@ -205,12 +206,13 @@ function sculpture(scene,root,u,camera){
 }
 function lungs(scene,root,uniforms){
   const dots=[],tints=[],branches=[],lines=[];
+  const rows=isMobile?105:235,cols=isMobile?82:190;
   for(const side of [-1,1]){
-    for(let j=0;j<235;j++){
-      const u=j/235;
+    for(let j=0;j<rows;j++){
+      const u=j/rows;
       const r=(.22+.92*Math.pow(sin(u*PI/2),.65))*(1-.22*Math.pow(u,8));
-      for(let i=0;i<190;i++){
-        const a=i/190*PI*2+.12*sin(j*.028);
+      for(let i=0;i<cols;i++){
+        const a=i/cols*PI*2+.12*sin(j*.028);
         const depth=rand()<.21?rand():1;
         const x=side*(.81+.65*u+r*depth*cos(a))*(.89+.11*sin(u*PI));
         const y=2.18-4.05*u-.47*u**4*cos(a)+.29*(1-u)**9*sin(a)-.09*sin(u*12.+a);
@@ -222,7 +224,8 @@ function lungs(scene,root,uniforms){
     // Stylized bronchial tree, with successively finer branches.
     function fork(x,y,z,angle,len,level){
       const x2=x+len*cos(angle),y2=y+len*sin(angle),z2=z+(rand()-.5)*len*.58;
-      for(let j=0;j<25+level*27;j++){
+      const count=isMobile?10+level*11:25+level*27;
+      for(let j=0;j<count;j++){
         const f=rand(),radius=.012+.085*(level/7)**3,b=rand()*2*PI;
         if(level<6 && (x+f*(x2-x)>1.76-.43*(y+f*(y2-y)) || x+f*(x2-x)<.47))continue;
         branches.push(side*(x+f*(x2-x)+radius*sin(angle)*cos(b)),y+f*(y2-y)-radius*cos(angle)*cos(b),z+f*(z2-z)+radius*sin(b));
@@ -232,11 +235,12 @@ function lungs(scene,root,uniforms){
     }
     fork(0,.98,0,-.73,1.02,6);fork(.78,.34,0,.9,.55,5);fork(.82,.23,0,-1.22,.79,6);
   }
-  for(let j=0;j<2700;j++){
+  const trachea=isMobile?800:2700;
+  for(let j=0;j<trachea;j++){
     const a=rand()*2*PI,y=rand()*1.6;
     branches.push(.13*sin(a),.98+y,.13*cos(a));lines.push(.33,.69,.83);
   }
-  points(root,dots,tints,.029,.57);points(root,branches,lines,.034,.6);
+  points(root,dots,tints,isMobile?.048:.029,.57);points(root,branches,lines,isMobile?.046:.034,.6);
   const scanner=new T.Group();root.add(scanner);
   const beam=new T.Mesh(new T.PlaneGeometry(6.15,3.5),new T.ShaderMaterial({
     transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
@@ -258,7 +262,8 @@ function lungs(scene,root,uniforms){
     ring.position.z=-.6;scene.add(ring);
   }
   const mist=[],light=[];
-  for(let j=0;j<1700;j++){mist.push(rand()*14-7,rand()*11-5.5,rand()*5-2.5);light.push(.13,.52,.72)}
+  const mistCount=isMobile?450:1700;
+  for(let j=0;j<mistCount;j++){mist.push(rand()*14-7,rand()*11-5.5,rand()*5-2.5);light.push(.13,.52,.72)}
   points(scene,mist,light,.019,.51);
   const cloud=root.children[0];
   const scanU={value:0};
@@ -278,7 +283,7 @@ function lungs(scene,root,uniforms){
     const level=uniforms.value;
     scanner.position.y=(level-50)*.044;
     scanU.value=scanner.position.y;
-    root.children.slice(0,2).forEach(o=>o.material.opacity=.65*Math.min(1,(uniforms.dpr.value*uniforms.height/470)**1.7));
+    root.children.slice(0,2).forEach(o=>o.material.opacity=isMobile?.62:.65*Math.min(1,(uniforms.dpr.value*uniforms.height/470)**1.7));
     root.rotation.x+=.22;root.rotation.z=-.06;root.scale.setScalar(1.48+.04*sin(t*1.6));
     dial.rotation.z=t*.07;
   }
@@ -303,16 +308,18 @@ function prices(scene,root,uniforms){
   const path=new T.CatmullRomCurve3(curve).getPoints(240);
   const ribbon=new T.Line(new T.BufferGeometry().setFromPoints(path),line);root.add(ribbon);
   const tracks=[];
-  for(let k=1;k<=32;k++){
+  const trackCount=isMobile?16:32;
+  for(let k=1;k<=trackCount;k++){
     const series=path.map((p,j)=>new T.Vector3(p.x,p.y-.039*k+.24*sin(.057*j+k*.19),p.z-.17*k));
-    const l=new T.Line(new T.BufferGeometry().setFromPoints(series),new T.LineBasicMaterial({color:0xff6822,transparent:true,opacity:.44-k*.011}));
+    const l=new T.Line(new T.BufferGeometry().setFromPoints(series),new T.LineBasicMaterial({color:0xff6822,transparent:true,opacity:.44-k*(isMobile?.022:.011)}));
     tracks.push(l);root.add(l);
   }
   const grid=new T.GridHelper(16,24,0xdd6031,0xad5c31);
   grid.scale.z=.62;grid.position.set(0,-3.65,-1.7);grid.material.transparent=true;grid.material.opacity=.48;root.add(grid);
   const marker=new T.Mesh(new T.SphereGeometry(.15,30,20),new T.MeshBasicMaterial({color:0xffedbe}));root.add(marker);
   const dust=[],col=[];
-  for(let i=0;i<3200;i++){dust.push(20*rand()-10,12*rand()-6,rand()*5-2);col.push(rand(),rand()*.32,.09)}
+  const dustCount=isMobile?900:3200;
+  for(let i=0;i<dustCount;i++){dust.push(20*rand()-10,12*rand()-6,rand()*5-2);col.push(rand(),rand()*.32,.09)}
   points(root,dust,col,.026,.76);
   return (t,aspect)=>{
     const end=uniforms.value,idx=(end-1)*12;
@@ -360,7 +367,7 @@ function transport(canvas,i,schedule){
 }
 const views=[];
 function setup(canvas,build,i){
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:i!==1});
+  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:!isMobile&&i!==1});
   const scene=new T.Scene(),root=new T.Group(),camera=new T.PerspectiveCamera(44,1,.1,80);
   camera.position.z=13;scene.add(root);
   const uniforms={day:{value:document.documentElement.dataset.theme==='light'?1:0},center:{value:new T.Vector2()},size:{value:1},time:{value:0},aspect:{value:1},dpr:{value:1}};
@@ -388,15 +395,26 @@ function setup(canvas,build,i){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
     uniforms.height=h;camera.aspect=w/h;camera.updateProjectionMatrix();
-    uniforms.dpr.value=Math.min(2,devicePixelRatio,Math.sqrt(2400000/(w*h)));
+    const maxDpr=isMobile?1.25:2,budget=isMobile?750000:2400000;
+    uniforms.dpr.value=Math.min(maxDpr,devicePixelRatio,Math.sqrt(budget/(w*h)));
     renderer.setPixelRatio(uniforms.dpr.value);renderer.setSize(w,h,false);schedule();
   }
-  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,rx,ry]};
+  canvas.onpointerdown=e=>{
+    grab=[e.clientX,e.clientY,rx,ry,e.pointerType==='touch'];
+    if(e.pointerType!=='touch')canvas.setPointerCapture(e.pointerId);
+  };
   canvas.onpointermove=e=>{
     if(!grab)return;
-    rx=grab[2]+(e.clientY-grab[1])*.007;
-    ry=grab[3]+(e.clientX-grab[0])*.008;schedule();
+    const dx=e.clientX-grab[0],dy=e.clientY-grab[1];
+    if(grab[4]){
+      if(Math.abs(dy)>Math.abs(dx)+6){grab=null;return}
+      if(Math.abs(dx)<6)return;
+    }
+    rx=grab[2]+dy*.007;
+    ry=grab[3]+dx*.008;schedule();
   };
+  canvas.onpointerup=()=>{grab=null};
+  canvas.onpointercancel=()=>{grab=null};
   canvas.onlostpointercapture=()=>{grab=null};
   canvas.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -426,9 +444,9 @@ function fallback(canvas){
   if(canvas.closest('.field'))document.querySelector('.motion').hidden=true;
 }
 document.querySelectorAll('canvas').forEach((canvas,i)=>{
-  try{if(!T||!canvas.getContext('webgl2',{alpha:true,antialias:i!==1}))return fallback(canvas);setup(canvas,[sculpture,lungs,prices][i],i)}catch(error){fallback(canvas)}
+  try{if(!T||!canvas.getContext('webgl2',{alpha:true,antialias:!isMobile&&i!==1}))return fallback(canvas);setup(canvas,[sculpture,lungs,prices][i],i)}catch(error){fallback(canvas)}
 });
-if(views.filter(Boolean).length===3){try{installJourney()}catch(error){console.warn('Static navigation enabled',error)}}
+if(!isMobile&&views.filter(Boolean).length===3){try{installJourney()}catch(error){console.warn('Static navigation enabled',error)}}
 // Project the real scenes into a common full-window camera while travelling.
 // At either end its off-axis projection lines up with the embedded canvas.
 function installJourney(){
