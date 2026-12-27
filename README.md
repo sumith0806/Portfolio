@@ -1,4 +1,4 @@
-# Sumith Chowdary — 3D Portfolio
+# Sumith Chowdary —  Portfolio
 
 Static 3D portfolio site for Maddipudi Sumith Chowdary built with vanilla HTML, CSS, JavaScript, and Three.js.
 
